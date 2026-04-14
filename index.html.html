@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trilha Analítica: Era Vargas e Lógica Formal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .prop-box { transition: all 0.3s ease; }
+        .bg-true { background-color: #dcfce7; border-color: #16a34a; color: #14532d; }
+        .bg-false { background-color: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+        .bg-unknown { background-color: #f9fafb; border-color: #d1d5db; color: #6b7280; }
+        .module { transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out; }
+        .hidden-module { opacity: 0; transform: translateY(10px); pointer-events: none; position: absolute; visibility: hidden; height: 0; overflow: hidden; }
+        .active-module { opacity: 1; transform: translateY(0); position: relative; visibility: visible; height: auto; }
+    </style>
+</head>
+<body class="min-h-screen bg-neutral-100 p-4 md:p-8 font-sans text-neutral-800 flex flex-col items-center">
+
+    <div class="max-w-5xl w-full">
+        
+        <header class="mb-8 border-b border-neutral-300 pb-4">
+            <h1 class="text-3xl font-bold text-neutral-900 mb-2">Trilha de Lógica: A Era Vargas</h1>
+            <p class="text-neutral-600">
+                Aprenda passo a passo como a lógica matemática funciona na prática. Responda corretamente aos 8 desafios para desbloquear o Simulador.
+            </p>
+            
+            <!-- Barra de Progresso -->
+            <div class="w-full bg-gray-300 rounded-full h-2.5 mt-4">
+                <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-500" style="width: 11%"></div>
+            </div>
+            <p id="progress-text" class="text-xs text-right mt-1 font-bold text-neutral-500">ETAPA 1 DE 9</p>
+        </header>
+
+        <!-- MÓDULO 1: Intro A -->
+        <div id="module-1" class="module active-module mb-12">
+            <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-blue-600">
+                <h2 class="text-xl font-bold text-neutral-800 mb-4 uppercase tracking-wide border-b pb-2">Passo 1: A Propaganda do Governo</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h3 class="font-bold text-blue-700 mb-2">O Contexto da Época</h3>
+                        <p class="text-sm text-neutral-700 text-justify">O governo de Getúlio Vargas criou o Departamento de Imprensa e Propaganda (DIP). O objetivo deles era espalhar a ideia de que Vargas era o "Pai dos Pobres" e que a nação inteira estava feliz e unida sob o seu comando.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-purple-700 mb-2">A Regra Lógica</h3>
+                        <p class="text-sm text-neutral-700 text-justify">Quando uma frase inclui 100% de um grupo (sem deixar ninguém de fora) e faz uma afirmação positiva, nós a chamamos de <strong>Proposição Universal Afirmativa (A)</strong>.</p>
+                    </div>
+                </div>
+                <div class="bg-neutral-100 p-4 rounded border border-neutral-300">
+                    <h4 class="font-bold mb-3">Desafio 1</h4>
+                    <p class="text-sm mb-4">A frase da propaganda oficial <strong>"Todos os brasileiros se beneficiaram com Vargas"</strong> é classificada como qual tipo de proposição?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3 p-3 border rounded hover:bg-neutral-200 cursor-pointer bg-white">
+                            <input type="radio" name="q1" value="A" class="form-radio h-4 w-4 text-blue-600">
+                            <span class="text-sm font-medium">Proposição (A) - Universal Afirmativa</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border rounded hover:bg-neutral-200 cursor-pointer bg-white">
+                            <input type="radio" name="q1" value="O" class="form-radio h-4 w-4 text-blue-600">
+                            <span class="text-sm font-medium">Proposição (O) - Particular Negativa</span>
+                        </label>
+                    </div>
+                    <button onclick="checkAnswer(1)" class="mt-4 px-4 py-2 bg-blue-600 text-white font-bold rounded hover:bg-blue-700 transition">Confirmar</button>
+                    <p id="feedback-1" class="mt-2 text-sm font-bold hidden"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MÓDULO 2: Quebrando A -->
+        <div id="module-2" class="module hidden-module mb-12">
+            <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-blue-600">
+                <h2 class="text-xl font-bold text-neutral-800 mb-4 uppercase tracking-wide border-b pb-2">Passo 2: O Choque com a Realidade</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h3 class="font-bold text-blue-700 mb-2">O Contexto da Época</h3>
+                        <p class="text-sm text-neutral-700 text-justify">Apesar da propaganda dizer que todos amavam o governo, em 1932 as elites do estado de São Paulo pegaram em armas e iniciaram uma guerra contra Vargas (a Revolução Constitucionalista). Eles haviam perdido poder e estavam extremamente insatisfeitos.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-purple-700 mb-2">A Regra Lógica</h3>
+                        <p class="text-sm text-neutral-700 text-justify">Na lógica, uma proposição que diz "Todos" é muito frágil. Basta encontrar <strong>uma única exceção</strong> para que a frase inteira se torne Falsa.</p>
+                    </div>
+                </div>
+                <div class="bg-neutral-100 p-4 rounded border border-neutral-300">
+                    <h4 class="font-bold mb-3">Desafio 2</h4>
+                    <p class="text-sm mb-4">Sabendo do conflito armado promovido pelos paulistas contra o governo, a proposição <strong>"Todos os brasileiros se beneficiaram"</strong> deve ser considerada:</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3 p-3 border rounded hover:bg-neutral-200 cursor-pointer bg-white">
+                            <input type="radio" name="q2" value="V" class="form-radio h-4 w-4 text-blue-600">
+                            <span class="text-sm font-medium">VERDADEIRA</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border rounded hover:bg-neutral-200 cursor-pointer bg-white">
+                            <input type="radio" name="q2" value="F" class="form-radio h-4 w-4 text-blue-600">
+                            <span class="text-sm font-medium">FALSA</span>
+                        </label>
+                    </div>
+                    <button onclick="checkAnswer(2)" class="mt-4 px-4 py-2 bg-blue-600 text-white font-bold rounded hover:bg-blue-700 transition">Confirmar</button>
+                    <p id="feedback-2" class="mt-2 text-sm font-bold hidden"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MÓDULO 3: Intro E -->
+        <div id="module-3" class="module hidden-module mb-12">
+            <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-red-600">
+                <h2 class="text-xl font-bold text-neutral-800 mb-4 uppercase tracking-wide border-b pb-2">Passo 3: A Visão Radical da Oposição</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h3 class="font-bold text-red-700 mb-2">O Contexto da Época</h3>
+                        <p class="text-sm text-neutral-700 text-justify">Alguns opositores radicais da ditadura de Vargas afirmavam que o governo foi um desastre total e absoluto para o país, argumentando que absolutamente ninguém tirou proveito daquele período histórico.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-purple-700 mb-2">A Regra Lógica</h3>
+                        <p class="text-sm text-neutral-700 text-justify">Quando uma frase exclui 100% de um grupo de forma categórica, nós a chamamos de <strong>Proposição Universal Negativa (E)</strong>.</p>
+                    </div>
+                </div>
+                <div class="bg-neutral-100 p-4 rounded border border-neutral-300">
+                    <h4 class="font-bold mb-3">Desafio 3</h4>
+                    <p class="text-sm mb-4">A frase radical <strong>"Nenhum brasileiro se beneficiou com Vargas"</strong> é classificada como:</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3 p-3 border rounded hover:bg-neutral-200 cursor-pointer bg-white">
+                            <input type="radio" name="q3" value="E" class="form-radio h-4 w-4 text-red-600">
+                            <span class="text-sm font-medium">Proposição (E) - Universal Negativa</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border rounded hover:bg-neutral-200 cursor-pointer bg-white">
+                            <input type="radio" name="q3" value="I" class="form-radio h-4 w-4 text-red-600">
+                            <span class="text-sm font-medium">Proposição (I) - Particular Afirmativa</span>
+                        </label>
+                    </div>
+                    <button onclick="checkAnswer(3)" class="mt-4 px-4 py-2 bg-red-600 text-white font-bold rounded hover:bg-red-700 transition">Confirmar</button>
+                    <p id="feedback-3" class="mt-2 text-sm font-bold hidden"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MÓDULO 4: Quebrando E -->
+        <div id="module-4" class="module hidden-module mb-12">
+            <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-red-600">
+                <h2 class="text-xl font-bold text-neutral-800 mb-4 uppercase tracking-wide border-b pb-2">Passo 4: As Leis Trabalhistas</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h3 class="font-bold text-red-700 mb-2">O Contexto da Época</h3>
+                        <p class="text-sm text-neutral-700 text-justify">Em 1943, Getúlio Vargas assinou a CLT (Consolidação das Leis do Trabalho). Isso garantiu pela primeira vez direitos fundamentais, como férias remuneradas, salário mínimo e jornada de 8 horas para diversos trabalhadores urbanos.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-purple-700 mb-2">A Regra Lógica</h3>
+                        <p class="text-sm text-neutral-700 text-justify">Assim como o "Todos", a palavra "Nenhum" é extrema. Para provar que a frase "Nenhum" é falsa, basta provar que <strong>pelo menos um</strong> caso existiu.</p>
+                    </div>
+                </div>
+                <div class="bg-neutral-100 p-4 rounded border border-neutral-300">
+                    <h4 class="font-bold mb-3">Desafio 4</h4>
+                    <p class="text-sm mb-4">Com a criação da CLT beneficiando os trabalhadores das fábricas, o que acontece com a afirmação radical <strong>"Nenhum brasileiro se beneficiou"</strong>?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3 p-3 border rounded hover:bg-neutral-200 cursor-pointer bg-white">
+                            <input type="radio" name="q4" value="V" class="form-radio h-4 w-4 text-red-600">
+                            <span class="text-sm font-medium">Ela continua sendo VERDADEIRA.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border rounded hover:bg-neutral-200 cursor-pointer bg-white">
+                            <input type="radio" name="q4" value="F" class="form-radio h-4 w-4 text-red-600">
+                            <span class="text-sm font-medium">Ela passa a ser logicamente FALSA.</span>
+                        </label>
+                    </div>
+                    <button onclick="checkAnswer(4)" class="mt-4 px-4 py-2 bg-red-600 text-white font-bold rounded hover:bg-red-700 transition">Confirmar</button>
+                    <p id="feedback-4" class="mt-2 text-sm font-bold hidden"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MÓDULO 5: Intro I -->
+        <div id="module-5" class="module hidden-module mb-12">
+            <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-green-600">
+                <h2 class="text-xl font-bold text-neutral-800 mb-4 uppercase tracking-wide border-b pb-2">Passo 5: Uma Fração da Verdade</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h3 class="font-bold text-green-700 mb-2">O Contexto da Época</h3>
+                        <p class="text-sm text-neutral-700 text-justify">Já provamos que nem todos gostavam de Vargas (por causa da revolta de 1932) e que é mentira que ninguém se beneficiou (por causa da CLT). A realidade histórica é quebrada em partes: os operários nas cidades, de fato, ganharam melhores condições de vida.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-purple-700 mb-2">A Regra Lógica</h3>
+                        <p class="text-sm text-neutral-700 text-justify">Quando nos referimos apenas a uma parte do grupo e fazemos uma afirmação positiva, usamos a <strong>Proposição Particular Afirmativa (I)</strong>.</p>
+                    </div>
+                </div>
+                <div class="bg-neutral-100 p-4 rounded border border-neutral-300">
+                    <h4 class="font-bold mb-3">Desafio 5</h4>
+                    <p class="text-sm mb-4">A frase mais honesta para descrever a situação dos operários com a CLT seria <strong>"Alguns brasileiros se beneficiaram"</strong>. Como a lógica chama essa frase?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3 p-3 border rounded hover:bg-neutral-200 cursor-pointer bg-white">
+                            <input type="radio" name="q5" value="A" class="form-radio h-4 w-4 text-green-600">
+                            <span class="text-sm font-medium">Universal Afirmativa (A)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border rounded hover:bg-neutral-200 cursor-pointer bg-white">
+                            <input type="radio" name="q5" value="I" class="form-radio h-4 w-4 text-green-600">
+                            <span class="text-sm font-medium">Particular Afirmativa (I)</span>
+                        </label>
+                    </div>
+                    <button onclick="checkAnswer(5)" class="mt-4 px-4 py-2 bg-green-600 text-white font-bold rounded hover:bg-green-700 transition">Confirmar</button>
+                    <p id="feedback-5" class="mt-2 text-sm font-bold hidden"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MÓDULO 6: Inferência I x E -->
+        <div id="module-6" class="module hidden-module mb-12">
+            <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-green-600">
+                <h2 class="text-xl font-bold text-neutral-800 mb-4 uppercase tracking-wide border-b pb-2">Passo 6: A Lei das Contraditórias</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h3 class="font-bold text-green-700 mb-2">O Exercício Mental</h3>
+                        <p class="text-sm text-neutral-700 text-justify">Até agora misturamos fatos com lógica. Neste passo, vamos usar <strong>apenas matemática lógica</strong>. Não precisamos mais olhar para a história para resolver o desafio abaixo, basta observar a regra estrita do quadrado de oposição.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-purple-700 mb-2">A Regra Lógica</h3>
+                        <p class="text-sm text-neutral-700 text-justify">No quadrado, a proposição <strong>(I) Alguns Sim</strong> cruza diretamente com a <strong>(E) Nenhum</strong>. Elas são CONTRADITÓRIAS. A regra matemática é absoluta: se uma é Verdadeira, a outra é obrigatoriamente Falsa. Jamais podem ter o mesmo valor.</p>
+                    </div>
+                </div>
+                <div class="bg-neutral-100 p-4 rounded border border-neutral-300">
+                    <h4 class="font-bold mb-3">Desafio 6</h4>
+                    <p class="text-sm mb-4">Já assumimos no passo anterior que é <strong>VERDADEIRO</strong> que (I) Alguns brasileiros se beneficiaram. Aplicando estritamente a lei lógica acima, o que a máquina deve deduzir automaticamente sobre a frase (E) "Nenhum se beneficiou"?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3 p-3 border rounded hover:bg-neutral-200 cursor-pointer bg-white">
+                            <input type="radio" name="q6" value="F" class="form-radio h-4 w-4 text-green-600">
+                            <span class="text-sm font-medium">Será deduzida como FALSA.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border rounded hover:bg-neutral-200 cursor-pointer bg-white">
+                            <input type="radio" name="q6" value="V" class="form-radio h-4 w-4 text-green-600">
+                            <span class="text-sm font-medium">Será deduzida como VERDADEIRA.</span>
+                        </label>
+                    </div>
+                    <button onclick="checkAnswer(6)" class="mt-4 px-4 py-2 bg-green-600 text-white font-bold rounded hover:bg-green-700 transition">Confirmar</button>
+                    <p id="feedback-6" class="mt-2 text-sm font-bold hidden"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MÓDULO 7: Intro O -->
+        <div id="module-7" class="module hidden-module mb-12">
+            <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-yellow-600">
+                <h2 class="text-xl font-bold text-neutral-800 mb-4 uppercase tracking-wide border-b pb-2">Passo 7: Os Excluídos</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h3 class="font-bold text-yellow-700 mb-2">O Contexto da Época</h3>
+                        <p class="text-sm text-neutral-700 text-justify">O Estado Novo (1937-1945) perseguiu, torturou e prendeu opositores políticos (como o escritor Graciliano Ramos). Além disso, a famosa CLT ignorou completamente os camponeses e trabalhadores rurais. Essa imensa parcela da população não obteve vantagem alguma.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-purple-700 mb-2">A Regra Lógica</h3>
+                        <p class="text-sm text-neutral-700 text-justify">Quando nos referimos a uma parte do grupo e afirmamos que eles <strong>não</strong> possuem algo, usamos a <strong>Proposição Particular Negativa (O)</strong>.</p>
+                    </div>
+                </div>
+                <div class="bg-neutral-100 p-4 rounded border border-neutral-300">
+                    <h4 class="font-bold mb-3">Desafio 7</h4>
+                    <p class="text-sm mb-4">Para descrever a dura realidade dos presos políticos e dos camponeses na ditadura de Vargas, a frase lógica correta é <strong>"Alguns brasileiros NÃO se beneficiaram"</strong>. Como a lógica a chama?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3 p-3 border rounded hover:bg-neutral-200 cursor-pointer bg-white">
+                            <input type="radio" name="q7" value="O" class="form-radio h-4 w-4 text-yellow-600">
+                            <span class="text-sm font-medium">Particular Negativa (O)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border rounded hover:bg-neutral-200 cursor-pointer bg-white">
+                            <input type="radio" name="q7" value="E" class="form-radio h-4 w-4 text-yellow-600">
+                            <span class="text-sm font-medium">Universal Negativa (E)</span>
+                        </label>
+                    </div>
+                    <button onclick="checkAnswer(7)" class="mt-4 px-4 py-2 bg-yellow-600 text-white font-bold rounded hover:bg-yellow-700 transition">Confirmar</button>
+                    <p id="feedback-7" class="mt-2 text-sm font-bold hidden"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MÓDULO 8: Inferência O x A -->
+        <div id="module-8" class="module hidden-module mb-12">
+            <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-yellow-600">
+                <h2 class="text-xl font-bold text-neutral-800 mb-4 uppercase tracking-wide border-b pb-2">Passo 8: O Colapso Final</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h3 class="font-bold text-yellow-700 mb-2">O Exercício Mental</h3>
+                        <p class="text-sm text-neutral-700 text-justify">Última checagem lógica antes do Simulador. Novamente, usaremos apenas o raciocínio matemático.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-purple-700 mb-2">A Regra Lógica</h3>
+                        <p class="text-sm text-neutral-700 text-justify">As proposições <strong>(O) Alguns Não</strong> e <strong>(A) Todos</strong> formam a outra diagonal do quadrado. Elas também são CONTRADITÓRIAS. A regra matemática se mantém: a verdade de uma decreta a falsidade da outra.</p>
+                    </div>
+                </div>
+                <div class="bg-neutral-100 p-4 rounded border border-neutral-300">
+                    <h4 class="font-bold mb-3">Desafio 8</h4>
+                    <p class="text-sm mb-4">Confirmamos no passo 7 que é historicamente <strong>VERDADEIRO</strong> que (O) Alguns não se beneficiaram. Logo, pelo cruzamento matemático, o que acontecerá obrigatoriamente com a propaganda do governo que dizia que (A) "Todos se beneficiaram"?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3 p-3 border rounded hover:bg-neutral-200 cursor-pointer bg-white">
+                            <input type="radio" name="q8" value="V" class="form-radio h-4 w-4 text-yellow-600">
+                            <span class="text-sm font-medium">Ela continuará VERDADEIRA.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 border rounded hover:bg-neutral-200 cursor-pointer bg-white">
+                            <input type="radio" name="q8" value="F" class="form-radio h-4 w-4 text-yellow-600">
+                            <span class="text-sm font-medium">Ela será obrigatoriamente FALSA.</span>
+                        </label>
+                    </div>
+                    <button onclick="checkAnswer(8)" class="mt-4 px-4 py-2 bg-yellow-600 text-white font-bold rounded hover:bg-yellow-700 transition">Confirmar</button>
+                    <p id="feedback-8" class="mt-2 text-sm font-bold hidden"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MÓDULO 9: SIMULADOR (Motor Lógico) -->
+        <div id="module-9" class="module hidden-module">
+            
+            <div class="bg-neutral-800 text-green-400 p-4 rounded-t-md font-mono text-sm border-b-4 border-green-600">
+                <span class="font-bold uppercase tracking-widest text-white">Treinamento Concluído. Acesso Liberado.</span><br>
+                Motor Lógico Ativado. O Quadrado de Oposição agora calcula matematicamente as interdependências que você acabou de estudar.
+            </div>
+
+            <div class="bg-white p-6 rounded-b-md shadow-md border border-t-0 border-neutral-300">
+                <div class="bg-neutral-100 text-neutral-800 p-4 border border-neutral-300 rounded font-mono text-sm mb-12 flex items-center">
+                    <span class="text-neutral-500 mr-2 font-bold">MENSAGEM DO SISTEMA ></span>
+                    <span id="history-msg">Clique em "V" (Verdadeiro) ou "F" (Falso) em qualquer proposição abaixo para observar as leis de dedução em tempo real.</span>
+                </div>
+
+                <div class="relative w-full max-w-4xl mx-auto h-[800px] md:h-[500px]">
+                    
+                    <!-- Fundo SVG (Apenas Desktop) -->
+                    <svg class="absolute inset-0 w-full h-full hidden md:block" style="z-index: 0;">
+                        <defs>
+                            <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af" />
+                            </marker>
+                        </defs>
+                        <line x1="22%" y1="15%" x2="78%" y2="15%" stroke="#9ca3af" stroke-width="2" stroke-dasharray="4" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+                        <text x="50%" y="12%" text-anchor="middle" fill="#6b7280" font-size="12" font-weight="bold">Contrárias</text>
+
+                        <line x1="22%" y1="85%" x2="78%" y2="85%" stroke="#9ca3af" stroke-width="2" stroke-dasharray="4" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+                        <text x="50%" y="89%" text-anchor="middle" fill="#6b7280" font-size="12" font-weight="bold">Subcontrárias</text>
+
+                        <line x1="16%" y1="20%" x2="16%" y2="80%" stroke="#9ca3af" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="14%" y="50%" text-anchor="end" fill="#6b7280" font-size="12" font-weight="bold" transform="rotate(-90 14% 50%)">Subalternas</text>
+                        
+                        <line x1="84%" y1="20%" x2="84%" y2="80%" stroke="#9ca3af" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="86%" y="50%" text-anchor="start" fill="#6b7280" font-size="12" font-weight="bold" transform="rotate(90 86% 50%)">Subalternas</text>
+
+                        <line x1="20%" y1="20%" x2="80%" y2="80%" stroke="#9ca3af" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+                        <line x1="80%" y1="20%" x2="20%" y2="80%" stroke="#9ca3af" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+                        
+                        <rect x="42%" y="47%" width="16%" height="6%" fill="#ffffff" stroke="#e5e7eb" rx="4"/>
+                        <text x="50%" y="51%" text-anchor="middle" fill="#6b7280" font-size="11" font-weight="bold">Contraditórias</text>
+                    </svg>
+
+                    <!-- Cards / Nodos de Proposição -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full h-full relative z-10">
+                        
+                        <!-- A -->
+                        <div id="node-A" class="prop-box md:absolute top-0 left-0 w-full md:w-72 p-4 border-2 rounded-lg shadow-sm bg-white flex flex-col justify-between bg-unknown h-auto min-h-[160px]">
+                            <div class="flex-grow">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-bold text-xl">A</span>
+                                    <span class="text-[11px] font-bold uppercase px-2 py-1 bg-white/70 rounded border border-neutral-300">Universal Afirmativa</span>
+                                </div>
+                                <p class="text-sm font-medium mb-4 leading-tight">"Todos os brasileiros se beneficiaram"</p>
+                            </div>
+                            <div class="space-y-2 mt-auto">
+                                <div id="status-A" class="text-center font-bold text-sm tracking-wider mb-2">INDETERMINADO</div>
+                                <div class="flex gap-2">
+                                    <button onclick="applyLogic('A', true)" class="flex-1 py-1.5 text-xs font-bold text-white bg-green-600 hover:bg-green-700 rounded shadow-sm">Definir V</button>
+                                    <button onclick="applyLogic('A', false)" class="flex-1 py-1.5 text-xs font-bold text-white bg-red-600 hover:bg-red-700 rounded shadow-sm">Definir F</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- E -->
+                        <div id="node-E" class="prop-box md:absolute top-0 right-0 w-full md:w-72 p-4 border-2 rounded-lg shadow-sm bg-white flex flex-col justify-between bg-unknown h-auto min-h-[160px]">
+                            <div class="flex-grow">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-bold text-xl">E</span>
+                                    <span class="text-[11px] font-bold uppercase px-2 py-1 bg-white/70 rounded border border-neutral-300">Universal Negativa</span>
+                                </div>
+                                <p class="text-sm font-medium mb-4 leading-tight">"Nenhum brasileiro se beneficiou"</p>
+                            </div>
+                            <div class="space-y-2 mt-auto">
+                                <div id="status-E" class="text-center font-bold text-sm tracking-wider mb-2">INDETERMINADO</div>
+                                <div class="flex gap-2">
+                                    <button onclick="applyLogic('E', true)" class="flex-1 py-1.5 text-xs font-bold text-white bg-green-600 hover:bg-green-700 rounded shadow-sm">Definir V</button>
+                                    <button onclick="applyLogic('E', false)" class="flex-1 py-1.5 text-xs font-bold text-white bg-red-600 hover:bg-red-700 rounded shadow-sm">Definir F</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- I -->
+                        <div id="node-I" class="prop-box md:absolute bottom-0 left-0 w-full md:w-72 p-4 border-2 rounded-lg shadow-sm bg-white flex flex-col justify-between bg-unknown h-auto min-h-[160px]">
+                            <div class="flex-grow">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-bold text-xl">I</span>
+                                    <span class="text-[11px] font-bold uppercase px-2 py-1 bg-white/70 rounded border border-neutral-300">Particular Afirmativa</span>
+                                </div>
+                                <p class="text-sm font-medium mb-4 leading-tight">"Alguns brasileiros se beneficiaram"</p>
+                            </div>
+                            <div class="space-y-2 mt-auto">
+                                <div id="status-I" class="text-center font-bold text-sm tracking-wider mb-2">INDETERMINADO</div>
+                                <div class="flex gap-2">
+                                    <button onclick="applyLogic('I', true)" class="flex-1 py-1.5 text-xs font-bold text-white bg-green-600 hover:bg-green-700 rounded shadow-sm">Definir V</button>
+                                    <button onclick="applyLogic('I', false)" class="flex-1 py-1.5 text-xs font-bold text-white bg-red-600 hover:bg-red-700 rounded shadow-sm">Definir F</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- O -->
+                        <div id="node-O" class="prop-box md:absolute bottom-0 right-0 w-full md:w-72 p-4 border-2 rounded-lg shadow-sm bg-white flex flex-col justify-between bg-unknown h-auto min-h-[160px]">
+                            <div class="flex-grow">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-bold text-xl">O</span>
+                                    <span class="text-[11px] font-bold uppercase px-2 py-1 bg-white/70 rounded border border-neutral-300">Particular Negativa</span>
+                                </div>
+                                <p class="text-sm font-medium mb-4 leading-tight">"Alguns brasileiros não se beneficiaram"</p>
+                            </div>
+                            <div class="space-y-2 mt-auto">
+                                <div id="status-O" class="text-center font-bold text-sm tracking-wider mb-2">INDETERMINADO</div>
+                                <div class="flex gap-2">
+                                    <button onclick="applyLogic('O', true)" class="flex-1 py-1.5 text-xs font-bold text-white bg-green-600 hover:bg-green-700 rounded shadow-sm">Definir V</button>
+                                    <button onclick="applyLogic('O', false)" class="flex-1 py-1.5 text-xs font-bold text-white bg-red-600 hover:bg-red-700 rounded shadow-sm">Definir F</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="mt-8 md:mt-12 text-center">
+                    <button onclick="resetLogic()" class="px-6 py-2 border border-neutral-300 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-bold rounded shadow-sm transition-colors cursor-pointer text-sm">
+                        Limpar Motor Lógico
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-16 pt-4 border-t border-neutral-300 text-center text-sm text-neutral-500 w-full">
+            Este material faz parte da <a href="https://academiaisidoro.wordpress.com" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 hover:underline font-bold transition-colors">Academia Isidoro</a>.
+        </footer>
+
+    </div>
+
+    <script>
+        const TOTAL_MODULES = 9;
+        const TRANSITION_DELAY = 1800;
+
+        // Dicionário de respostas e feedbacks para os 8 módulos teóricos
+        const answerKey = {
+            1: { 
+                correct: 'A', 
+                success: 'Correto! A frase engloba a totalidade do grupo de forma positiva, caracterizando a proposição (A).', 
+                error: 'Incorreto. Leia a regra: a frase inclui 100% das pessoas (Todos), não sendo "Particular" nem "Negativa".' 
+            },
+            2: { 
+                correct: 'F', 
+                success: 'Exato! Uma única exceção (a elite armada contra o governo) quebra a regra totalitária do "Todos". A premissa é Falsa.', 
+                error: 'Incorreto. A lógica diz que se há uma revolta armada no país, a afirmação de que "Todos estão beneficiados" não pode ser verdadeira.' 
+            },
+            3: { 
+                correct: 'E', 
+                success: 'Correto! A frase exclui todos os brasileiros sem exceção, configurando uma Universal Negativa (E).', 
+                error: 'Incorreto. A palavra "Nenhum" expressa ausência total, portanto é Universal Negativa, não Particular.' 
+            },
+            4: { 
+                correct: 'F', 
+                success: 'Excelente! A criação da CLT prova que ao menos uma classe teve vantagens. Isso anula automaticamente a palavra "Nenhum".', 
+                error: 'Incorreto. A CLT é uma prova material de benefício. Logo, a ideia de que o benefício foi zero para todos é falsa.' 
+            },
+            5: { 
+                correct: 'I', 
+                success: 'Correto! Referir-se a uma fatia específica positivamente é o núcleo da proposição (I).', 
+                error: 'Incorreto. "Todos" seria se os camponeses também tivessem recebido a CLT. Como foi só uma parte, é Particular.' 
+            },
+            6: { 
+                correct: 'F', 
+                success: 'Perfeito. Pela lei matemática da não-contradição, se provamos que "Alguns sim", a hipótese de "Nenhum" torna-se impossível (Falsa).', 
+                error: 'Incorreto. Pense logicamente: se você concorda que "Alguns se beneficiaram" é uma verdade absoluta, é matematicamente impossível que "Nenhum" seja verdade ao mesmo tempo.' 
+            },
+            7: { 
+                correct: 'O', 
+                success: 'Correto. Tratar de um grupo parcial focando na exclusão os enquadra na Particular Negativa (O).', 
+                error: 'Incorreto. Universal Negativa (E) exigiria usar a palavra "Nenhum". Aqui estamos usando "Alguns Não".' 
+            },
+            8: { 
+                correct: 'F', 
+                success: 'Lógica exata. A verdade da parcela excluída (Alguns Não) destrói a mentira da totalidade (Todos). O colapso é inevitável.', 
+                error: 'Incorreto. É impossível afirmar que "Todos" têm algo, se reconhecemos que "Alguns não" têm. Elas se anulam.' 
+            }
+        };
+
+        function updateProgress(moduleNumber) {
+            const percent = Math.round((moduleNumber / TOTAL_MODULES) * 100);
+            document.getElementById('progress-bar').style.width = percent + "%";
+            const text = moduleNumber === TOTAL_MODULES ? "ETAPA FINAL: SIMULADOR LIVRE" : `ETAPA ${moduleNumber} DE ${TOTAL_MODULES}`;
+            document.getElementById('progress-text').textContent = text;
+        }
+
+        // Função de verificação universal para os 8 passos teóricos
+        function checkAnswer(moduleNumber) {
+            const selected = document.querySelector(`input[name="q${moduleNumber}"]:checked`);
+            const feedback = document.getElementById(`feedback-${moduleNumber}`);
+            const rules = answerKey[moduleNumber];
+            
+            if (!selected) {
+                feedback.textContent = "Erro: Selecione uma opção antes de confirmar.";
+                feedback.className = "mt-2 text-sm font-bold text-red-600 block";
+                return;
+            }
+
+            if (selected.value === rules.correct) {
+                feedback.textContent = rules.success;
+                feedback.className = "mt-3 text-sm font-bold text-green-700 block p-3 bg-green-50 border border-green-200 rounded";
+                
+                // Trava os botões para evitar duplo clique durante a transição
+                const inputs = document.querySelectorAll(`input[name="q${moduleNumber}"]`);
+                inputs.forEach(i => i.disabled = true);
+                
+                setTimeout(() => {
+                    document.getElementById(`module-${moduleNumber}`).classList.replace('active-module', 'hidden-module');
+                    document.getElementById(`module-${moduleNumber + 1}`).classList.replace('hidden-module', 'active-module');
+                    updateProgress(moduleNumber + 1);
+                }, TRANSITION_DELAY);
+            } else {
+                feedback.textContent = rules.error;
+                feedback.className = "mt-3 text-sm font-bold text-red-700 block p-3 bg-red-50 border border-red-200 rounded";
+            }
+        }
+
+        // MOTOR LÓGICO VANILLA JS (Simulador Módulo 9)
+        function applyLogic(originId, value) {
+            let next = { A: null, E: null, I: null, O: null };
+            next[originId] = value;
+            let msg = '';
+
+            if (originId === 'A') {
+                if (value === true) {
+                    next.E = false; next.I = true; next.O = false;
+                    msg = 'REGRA MATEMÁTICA: Se Todos (A) é V, a contraditória (O) e a contrária (E) são esmagadas para F. A subalterna (I) é garantida como V.';
+                } else {
+                    next.O = true;
+                    msg = 'REGRA MATEMÁTICA: Se Todos (A) é F, apenas a contraditória (O) se ergue como V. Sem novos dados materiais, (I) e (E) ficam Indeterminadas.';
+                }
+            } else if (originId === 'E') {
+                if (value === true) {
+                    next.A = false; next.I = false; next.O = true;
+                    msg = 'REGRA MATEMÁTICA: Se Nenhum (E) é V, destrói as positivas (A) e (I) tornando-as F. Garante a particular negativa (O) como V.';
+                } else {
+                    next.I = true;
+                    msg = 'REGRA MATEMÁTICA: Se Nenhum (E) é F, a contraditória Alguns (I) obrigatoriamente se torna V. O resto fica Indeterminado.';
+                }
+            } else if (originId === 'I') {
+                if (value === true) {
+                    next.E = false;
+                    msg = 'REGRA MATEMÁTICA: Se Alguns (I) é V, a contraditória direta Nenhum (E) morre (F). Universais dependem de fatos, ficam Indeterminadas.';
+                } else {
+                    next.A = false; next.E = true; next.O = true;
+                    msg = 'REGRA MATEMÁTICA: Se Alguns (I) é F, significa que o grupo não existe. Logo Nenhum (E) e Alguns Não (O) reinam (V). Todos (A) cai para F.';
+                }
+            } else if (originId === 'O') {
+                if (value === true) {
+                    next.A = false;
+                    msg = 'REGRA MATEMÁTICA: Se Alguns Não (O) é V, oposição direta destrói o Todos (A), tornando-o F. (E) e (I) ficam Indeterminadas.';
+                } else {
+                    next.A = true; next.E = false; next.I = true;
+                    msg = 'REGRA MATEMÁTICA: Se Alguns Não (O) é F, não há fraturas no sistema. Todos (A) e Alguns (I) operam como V. Nenhum (E) cai (F).';
+                }
+            }
+
+            updateUI(next, msg);
+        }
+
+        function resetLogic() {
+            updateUI({ A: null, E: null, I: null, O: null }, 'Clique em "V" (Verdadeiro) ou "F" (Falso) em qualquer proposição abaixo para observar as leis de dedução em tempo real.');
+        }
+
+        function updateUI(states, msg) {
+            document.getElementById('history-msg').textContent = msg;
+
+            const props = ['A', 'E', 'I', 'O'];
+            props.forEach(id => {
+                const node = document.getElementById(`node-${id}`);
+                const statusLabel = document.getElementById(`status-${id}`);
+                const val = states[id];
+
+                node.classList.remove('bg-true', 'bg-false', 'bg-unknown');
+
+                if (val === true) {
+                    node.classList.add('bg-true');
+                    statusLabel.textContent = 'ESTADO: VERDADEIRO';
+                } else if (val === false) {
+                    node.classList.add('bg-false');
+                    statusLabel.textContent = 'ESTADO: FALSO';
+                } else {
+                    node.classList.add('bg-unknown');
+                    statusLabel.textContent = 'ESTADO: INDETERMINADO';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
